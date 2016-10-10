@@ -17,7 +17,7 @@ It contains attributes related to the player and weapons, which can change durin
 
 The data model has 2 kind of attributes, the static and the dynamic ones.
 ### Static attributes
-Those are attributes that will always exist, like life and walk speed. Their value is however not static.
+Those are attributes that will always exist, like life, selected weapon and walk speed. Their value is however not static.
 
 If you have to add simple new attributes, it is advised to add them as static attributes.
 
@@ -34,5 +34,8 @@ Dynamics attributes shouldn't be extended or used unless you need a very generic
 ## Impact
 
 # Factory
+There's a factory class which provides all the projectiles and weapons to the controller. When you need to add a new weapon, bullet or impact, you must extends the standard factory and add the links to your weapon nodes in it. This way, the controller will be able to use the new weapon.
+
+The controller has a factory name field. You can set there the name of your custom factory class.
 
 # Sounds
