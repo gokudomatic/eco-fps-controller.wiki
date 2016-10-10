@@ -12,6 +12,19 @@ The eco-fps-controller has 3 main parts: the kinematic body, the data model and 
 # Kinematic Body
 
 # Data Model
+The data model is a mere class with only attributes and values. It's a POGO (Plain Old Godot Object, similar to the POJO of Java) and it is controller agnostic. Therefore it can be read and manipulated by any controller/view node.
+It contains attributes related to the player and weapons, which can change during the game, but not to the physics properties, which should be static and specific to one controller. Of course, this is not a golden rule and the component can be extended to add physics attributes to the model. But to keep it proper, it is best to let the physics be the kinematic body's attributes.
+
+The data model has 2 kind of attributes, the static and the dynamic ones.
+### Static attributes
+Those are attributes that will always exist, like life and walk speed. Their value is however not static.
+
+If you have to add simple new attributes, it is advised to add them as static attributes.
+
+### Dynamic attributes
+Such attributes are usually specific to weapons. They were implemented with the idea of being able to add those attributes during the runtime and to access them with a string key.
+
+Dynamics attributes shouldn't be extended or used unless you need a very generic data model which is tolerant to missing fields.
 
 # Weapons
 ## Base
