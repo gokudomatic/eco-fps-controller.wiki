@@ -38,4 +38,7 @@ There's a factory class which provides all the projectiles and weapons to the co
 
 The controller has a factory name field. You can set there the name of your custom factory class.
 
+# HUD
+The display of the user interface is done via signals. The signal _attribute_changed_ returns a key/value pair which tells what changed. The key is a string and can be extended. For instance, if a new weapon is implemented, it can provide custom information through this signal.
+
 # Sounds
