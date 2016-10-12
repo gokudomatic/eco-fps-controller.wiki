@@ -42,3 +42,6 @@ The controller has a factory name field. You can set there the name of your cust
 The display of the user interface is done via signals. The signal _attribute_changed_ returns a key/value pair which tells what changed. The key is a string and can be extended. For instance, if a new weapon is implemented, it can provide custom information through this signal.
 
 # Sounds
+The controller and the weapon by themselves don't include any sound samples. A separate sample library must be provided to the controller.
+
+There are various spatialsampleplayer nodes in the projectiles, weapons and the controller, because the sound must be player at a certain place. However the logic is that a common sample library is provided to the controller, which then shares it will all its subcomponents. Finally, the developer must only give a sampleplayer node with a sample library to the controller to be able to integrate sounds.
