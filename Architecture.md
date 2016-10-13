@@ -11,6 +11,15 @@ The eco-fps-controller has 3 main parts: the kinematic body, the data model and 
 
 # Kinematic Body
 
+## Movement
+
+## Sticking to the ground
+
+## Walk/Fly mode and ladders
+The controller has 2 modes : Walk and fly. The walk mode is the default one, including gravity and everything. There is also a separate "Fly" mode which is a light version of the walk mode, without all the sticking to the floor code. This mode is used for when the player is climbing up/down a ladder.
+
+To make a ladder, the easiest is to create an area around the ladder. When the controller enters the area, the mode switches to fly. And it leaves the area, it switches again to walk. This way, the player has the ability to climb up the ladder just by looking up and moving forward.
+
 # Data Model
 The data model is a mere class with only attributes and values. It's a POGO (Plain Old Godot Object, similar to the POJO of Java) and it is controller agnostic. Therefore it can be read and manipulated by any controller/view node.
 It contains attributes related to the player and weapons, which can change during the game, but not to the physics properties, which should be static and specific to one controller. Of course, this is not a golden rule and the component can be extended to add physics attributes to the model. But to keep it proper, it is best to let the physics be the kinematic body's attributes.
