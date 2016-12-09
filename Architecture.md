@@ -13,10 +13,12 @@ The eco-fps-controller has 3 main parts: the kinematic body, the data model and 
 
 ## Movement and camera
 The controller's structure is a bit particular. It is composed of a kinematic body, including a perfectly symmetrical collision shape (capsule), and a "yaw" spatial node. 
-The kinematic body doesn't rotate. It is always facing the same direction and standing up to the same vertical axis (Y axis). Its transform never change except for its origin. This is quite important to note that adding a visual mesh to this node, like a gun model for instance, would be a mistake because the mesh won't follow the camera direction. The mesh should be instead added to the yaw node.
-The yaw node is the part that rotates following the mouse movements. That's why the camera and everything relative to the screen, like the raycast for action and nodes for weapon, are subchildren of the yaw.
-This structure gives the advantage to simplify a couple of operations, because the UP axis never changes and it can be assumed as a constant in every mathematical calculation. The controller can see the world around it like a 2D plane where objects have an elevation. To calculate an angle between the controller and an object, it is only needed to consider the 2D XZ plane, which simplifies a lot the calculations. **The backdraw is however that the controller can never be upside down or having a different UP axis than Y.**
 
+The kinematic body doesn't rotate. It is always facing the same direction and standing up to the same vertical axis (Y axis). Its transform never change except for its origin. This is quite important to note that adding a visual mesh to this node, like a gun model for instance, would be a mistake because the mesh won't follow the camera direction. The mesh should be instead added to the yaw node.
+
+**The yaw node is the part that rotates** following the mouse movements. That's why the camera and everything relative to the screen, like the raycast for action and nodes for weapon, are subchildren of the yaw.
+
+This structure gives the advantage to simplify a couple of operations, because the UP axis never changes and it can be assumed as a constant in every mathematical calculation. The controller can see the world around it like a 2D plane where objects have an elevation. To calculate an angle between the controller and an object, it is only needed to consider the 2D XZ plane, which simplifies a lot the calculations. **The backdraw is however that the controller can never be upside down or having a different UP axis than Y.**
 
 ## Sticking to the ground
 The controller uses a raycast to detect the ground. For every frame, if there is a collision, therefore a ground, the controller adjusts its elevation (Y-axis) to the ground. Exception is made when the controller is jumping.
