@@ -5,15 +5,22 @@ Like Godot's philosophy, your game must not adapt itself to the controller, it's
 
 # Modules
 The eco-fps-controller has 3 main parts: the kinematic body, the data model and the weapons.<br>
-* The kinematic body is the most important node, which implements the collision detection and movements. This node contains all public parameters and signals. It is the only node needed to add in a scene.
+* The kinematic body is the most important node, which implements the collision detection and movements. This node contains all public parameters and signals. It is the only node needed to add in a scene. The lightweight version of the controller is composed only of the kinematic body, which includes the most important parts of the data model.
 * The data model is the invisible node, more like a class, that contains all data specific to the player. This node should be a unique singleton for the whole game, as it contains persistant values transferable between scenes. When switching scenes, like for instance going to the next level, the controller must not be kept. Only the data model should be shared since it's his purpose. The data model doesn't know anything about the controller and it is totally decoupled. It has signals for when its attributes/values change, and the controller must intercept to signals.
 * The weapons are divided in 3 parts: the base, the projectile and the impact. The base is a node stuck on the controller and act like a launcher for the projectile. The projectile, optional, is the bullet itself which goes from point A (the player) to point B. The impact is a node that is created when the bullet reaches a wall or an object, like an explosion.
 
 # Kinematic Body
 
-## Movement
+## Movement and camera
+The controller's structure is a bit particular. It is composed of a kinematic body, including a perfectly symmetrical collision shape (capsule), and a "yaw" spatial node. 
+The kinematic body doesn't rotate. It is always facing the same direction and standing up to the same vertical axis (Y axis). Its transform never change except for its origin. This is quite important to note that adding a visual mesh to this node, like a gun model for instance, would be a mistake because the mesh won't follow the camera direction. The mesh should be instead added to the yaw node.
+The yaw node is the part that rotates following the mouse movements. That's why the camera and everything relative to the screen, like the raycast for action and nodes for weapon, are subchildren of the yaw.
+This structure gives the advantage to simplify a couple of operations, because the UP axis never changes and it can be assumed as a constant in every mathematical calculation. The controller can see the world around it like a 2D plane where objects have an elevation. To calculate an angle between the controller and an object, it is only needed to consider the 2D XZ plane, which simplifies a lot the calculations. **The backdraw is however that the controller can never be upside down or having a different UP axis than Y.**
+
 
 ## Sticking to the ground
+The controller uses a raycast to detect the ground. For every frame, if there is a collision, therefore a ground, the controller adjusts its elevation (Y-axis) to the ground. Exception is made when the controller is jumping.
+Also, if the ground is moving, which is detected by its attribute linear velocity, the velocity vector is applied to the controller too, which makes it move exactly with the ground. That makes possible to create elevators quite simply by animating a rigidbody with custom integration (that updates automatically the linear velocity).
 
 ## Walk/Fly mode and ladders
 The controller has 2 modes : Walk and fly. The walk mode is the default one, including gravity and everything. There is also a separate "Fly" mode which is a light version of the walk mode, without all the sticking to the floor code. This mode is used for when the player is climbing up/down a ladder.
