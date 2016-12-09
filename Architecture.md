@@ -20,6 +20,8 @@ The kinematic body doesn't rotate. It is always facing the same direction and st
 
 This structure gives the advantage to simplify a couple of operations, because the UP axis never changes and it can be assumed as a constant in every mathematical calculation. The controller can see the world around it like a 2D plane where objects have an elevation. To calculate an angle between the controller and an object, it is only needed to consider the 2D XZ plane, which simplifies a lot the calculations. **The backdraw is however that the controller can never be upside down or having a different UP axis than Y.**
 
+But another advantage with this structure is the possibility to restrain the allowed angles of rotations. Since the main node never rotates, the yaw can rotate only up to a certain extent on the vertical axis, which makes impossible to get the camera upside down (and which would cause some problems to the player to reset its rotation).
+
 ## Sticking to the ground
 The controller uses a raycast to detect the ground. For every frame, if there is a collision, therefore a ground, the controller adjusts its elevation (Y-axis) to the ground. Exception is made when the controller is jumping.
 Also, if the ground is moving, which is detected by its attribute linear velocity, the velocity vector is applied to the controller too, which makes it move exactly with the ground. That makes possible to create elevators quite simply by animating a rigidbody with custom integration (that updates automatically the linear velocity).
