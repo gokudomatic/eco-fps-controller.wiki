@@ -1,4 +1,4 @@
-*extends KinematicBody*
+**extends KinematicBody**
 
 Field | Type | Default | Description
 :---: | :---: | :---: | ---
