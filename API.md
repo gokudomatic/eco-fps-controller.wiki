@@ -1,4 +1,4 @@
-# API
+*extends KinematicBody*
 
 Field | Type | Default | Description
 :---: | :---: | :---: | ---
